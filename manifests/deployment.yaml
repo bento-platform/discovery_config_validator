@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
       - name: validator
-        image: ghcr.io/bento-platform/discovery_config_validator:latest
+        image: ghcr.io/bento-platform/discovery_config_validator:edge
         ports:
         - containerPort: 8000

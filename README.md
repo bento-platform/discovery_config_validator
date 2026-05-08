@@ -14,6 +14,31 @@ An all-in-one image with the server and client is available as
 * To prevent the server from trying to serve client files, set `SERVE_CLIENT=False`.
 * To change where the server tries to serve client files from, set `CLIENT_PATH` to another path. 
 
+### Kubernetes
+
+The manifests can be applied directly to a cluster:
+
+```
+kubectl apply -k https://github.com/bento-platform/discovery_config_validator//manifests?ref=<BRANCH || TAG>
+```
+
+Alternatively, reference the manifests from a downstream kustomization to customize parameters like the image tag:
+
+```
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# include remote resource
+resources:
+  - https://github.com/bento-platform/discovery_config_validator//manifests?ref=<BRANCH || TAG>
+
+# patch the image tag
+images:
+  - name: ghcr.io/bento-platform/discovery_config_validator
+    newName: ghcr.io/bento-platform/discovery_config_validator
+    newTag: <SOME OTHER IMAGE TAG WANTED FOR A DEPLOYMENT>
+```
+
 
 ## Developing
 
