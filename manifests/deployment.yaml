@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: validator-deployment
+spec:
+  selector:
+    matchLabels:
+      app: validator
+  replicas: 1 # tells deployment to run 1 pod matching the template
+  template:
+    metadata:
+      labels:
+        app: validator
+    spec:
+      containers:
+      - name: validator
+        image: ghcr.io/bento-platform/discovery_config_validator:edge
+        ports:
+        - containerPort: 8000
