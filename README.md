@@ -24,7 +24,7 @@ kubectl apply -k https://github.com/bento-platform/discovery_config_validator//m
 
 Alternatively, reference the manifests from a downstream kustomization to customize parameters like the image tag:
 
-```
+```yaml
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 

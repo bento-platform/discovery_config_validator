@@ -1,0 +1,17 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: validator-route
+spec:
+  parentRefs:
+  - name: bento-gateway # placeholder, needs actual gateway name
+  hostnames:
+  - validator.local
+  rules:
+  - matches:
+    - path:
+        type: Prefix
+        value: /
+    backendRefs:
+    - name: validator-service 
+      port: 80
