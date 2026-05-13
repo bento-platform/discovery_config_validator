@@ -4,14 +4,14 @@ metadata:
   name: validator-ingress
 spec:
   ingressClassName: nginx
-  rules:
-  host: validator.local
-  - http:git 
+rules:
+  - host: validator.local
+    http:
       paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: validator-service
-            port:
-              number: 80
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: validator-service
+              port:
+                number: 80
