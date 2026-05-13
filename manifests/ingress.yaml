@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: validator-ingress
+spec:
+  ingressClassName: nginx
+rules:
+  - host: validator.local
+    http:
+      paths:
+        - path: /
+          pathType: Prefix
+          backend:
+            service:
+              name: validator-service
+              port:
+                number: 80
